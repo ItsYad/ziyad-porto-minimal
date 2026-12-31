@@ -19,9 +19,9 @@ export function Footer() {
           rel="noopener noreferrer"
           aria-label="Hidden gem: Main Archive Portfolio"
           title="Hidden Gem"
-          className="text-sm opacity-20 hover:opacity-100 transition-opacity px-1"
+          className="inline-flex min-w-[44px] min-h-[44px] items-center justify-center rounded-full text-base opacity-45 hover:opacity-100 hover:text-[var(--blue)] transition-all"
         >
-          ·
+          ✦
         </a>
       </div>
     </footer>
