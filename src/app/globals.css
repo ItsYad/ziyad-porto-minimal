@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #FAF8EF;
+  --surface: #FFFDF6;
+  --ink: #1E1D19;
+  --muted: #5C5950;
+  --blue: #2447E5;
+  --yellow: #FFE59A;
+  --red: #E11D48;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Tactile neo-paper buttons */
+.paper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  min-height: 44px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.paper-btn:hover {
+  transform: translate(-2px, -2px);
+  background: var(--yellow);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.paper-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.paper-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 24px;
+  min-height: 48px;
+  background: var(--ink);
+  color: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 4px 4px 0 var(--yellow);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.paper-btn-primary:hover {
+  transform: translate(-2px, -2px);
+  background: var(--blue);
+  box-shadow: 6px 6px 0 var(--yellow);
+}
+
+.paper-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Tilted yellow highlighter behind active/hovered nav links */
+.nav-link {
+  position: relative;
+  isolation: isolate;
+  padding: 8px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: 6px 2px;
+  background: var(--yellow);
+  z-index: -1;
+  transform: rotate(-1.5deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+  border-radius: 2px;
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: rotate(-1.5deg) scaleX(1);
+}
+
+/* Polaroid frame with washi tape */
+.polaroid {
+  position: relative;
+  padding: 14px 14px 42px;
+  background: #FFFDF8;
+  border: 1.5px solid var(--ink);
+  transform: rotate(3deg);
+  box-shadow: 4px 6px 0 rgba(30, 29, 25, 0.14);
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 26%;
+  top: -12px;
+  width: 48%;
+  height: 24px;
+  background: rgba(232, 217, 179, 0.85);
+  border: 1px solid rgba(30, 29, 25, 0.15);
+  transform: rotate(-2deg);
+}
+
+/* Timeline with yellow dots */
+.paper-timeline {
+  border-left: 2px solid var(--ink);
+  padding-left: 22px;
+}
+
+.paper-timeline > li {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.paper-timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -30px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  background: var(--yellow);
+}
